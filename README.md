@@ -27,10 +27,10 @@ The shared stylesheet and page layout keep navigation, typography, color, and sp
 
 - **Home:** A short introduction and profile portrait.
 - **About:** Murad's Computer Science background, skills, and the CS & Athlete Quest Arena. Visitors earn XP by finding pages, unlocking skill nodes, and answering an Hour of Code milestone challenge; progress, Explorer Rank, and four achievement badges are saved in local storage.
-- **Projects:** Three project cards for the course project, Hour of Code, and robotics.
+- **Projects:** Three project cards for Logic Gates & Hardware Foundations, Hour of Code, and robotics. Original local cover illustrations are used where project screenshots were not supplied; replace them with real screenshots if available.
 - **Shared UI:** Responsive navigation, a high-contrast visual theme, and a GitHub link in the footer.
 
-Replace the bracketed personal and project prompts with your own accurate information. Add your own portrait and project screenshots to `assets/images/` using the filenames above. No email address is displayed.
+Add your portrait and any real project screenshots to `assets/images/` using the filenames above. The current profile artwork is a clearly marked initials avatar placeholder, not a photograph. No email address is displayed.
 
 ## GitHub Pages
 

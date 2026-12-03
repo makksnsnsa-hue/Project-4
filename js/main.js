@@ -43,6 +43,7 @@
   const rankName = document.getElementById("rank-name");
   const rankProgress = document.getElementById("rank-progress");
   const rankHint = document.getElementById("rank-hint");
+  const projectProgress = document.getElementById("project-progress");
   const badgeCount = document.getElementById("badge-count");
   const feedback = document.getElementById("quest-feedback");
   const nodeNote = document.getElementById("node-note");
@@ -148,12 +149,14 @@
   }
 
   function updateRank() {
-    if (!rankName || !rankProgress || !rankHint) {
-      return;
+    const { current, next } = getCurrentRank();
+    if (rankName) {
+      rankName.textContent = current.name;
     }
 
-    const { current, next } = getCurrentRank();
-    rankName.textContent = current.name;
+    if (!rankProgress || !rankHint) {
+      return;
+    }
 
     if (next) {
       const span = next.xp - current.xp;
@@ -214,6 +217,11 @@
     }
     if (projectCount) {
       projectCount.textContent = String(progress.discoveredProjects.length);
+    }
+    if (projectProgress) {
+      projectProgress.max = 3;
+      projectProgress.value = Math.min(progress.discoveredProjects.length, 3);
+      projectProgress.textContent = `${projectProgress.value} / 3 projects`;
     }
 
     updateRank();

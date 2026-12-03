@@ -12,8 +12,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/main.js" defer></script>
   </head>
-  <body>
+  <body data-page="home">
     <header class="site-header">
       <div class="nav-wrap">
         <a class="wordmark" href="index.html" aria-label="Portfolio home">
@@ -21,9 +22,9 @@
           <span>MADE IN PROGRESS</span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-          <a href="index.html" aria-current="page">Home</a>
-          <a href="about.html">About</a>
-          <a href="projects.html">Projects</a>
+          <a href="index.html" aria-current="page" data-discovery-type="page" data-discovery-id="home" data-discovery-label="Home page">Home</a>
+          <a href="about.html" data-discovery-type="page" data-discovery-id="about" data-discovery-label="About page">About</a>
+          <a href="projects.html" data-discovery-type="page" data-discovery-id="projects" data-discovery-label="Projects page">Projects</a>
         </nav>
       </div>
     </header>
@@ -43,19 +44,25 @@
               </a>
               <a class="button button-secondary" href="about.html">A little about me</a>
             </div>
+            <div class="home-quest-chip" aria-label="Quest progress">
+              <span>Explorer Rank <strong id="rank-name">First Lap</strong></span>
+              <span><strong id="xp-count">0</strong> XP</span>
+              <span class="home-quest-link"><a href="about.html#quest-arena" data-discovery-type="page" data-discovery-id="about" data-discovery-label="About page">Open the arena ↗</a></span>
+            </div>
+            <p class="visually-hidden" id="quest-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
           </div>
 
           <figure class="portrait-card">
             <div class="portrait-frame">
               <img
                 src="assets/images/profile.jpg"
-                alt="Portrait of the portfolio owner"
+                alt="Illustrated MM avatar placeholder; replace with Murad's portrait"
                 width="720"
                 height="900"
               >
             </div>
             <figcaption class="portrait-caption">
-              <span>Current edition</span>
+              <span>Profile illustration</span>
               <span>01 / 03</span>
             </figcaption>
           </figure>
