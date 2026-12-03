@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5ef">
+    <meta
+      name="description"
+      content="Meet Murad Mammadli, a Computer Science student at ADA University, and explore his CS & Athlete Quest Arena."
+    >
+    <title>About Murad — Student Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/main.js" defer></script>
+  </head>
+  <body data-page="about">
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="wordmark" href="index.html" aria-label="Portfolio home">
+          <span class="wordmark-mark" aria-hidden="true">M</span>
+          <span>MADE IN PROGRESS</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html" data-discovery-type="page" data-discovery-id="home" data-discovery-label="Home page">Home</a>
+          <a href="about.html" aria-current="page" data-discovery-type="page" data-discovery-id="about" data-discovery-label="About page">About</a>
+          <a href="projects.html" data-discovery-type="page" data-discovery-id="projects" data-discovery-label="Projects page">Projects</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="about-hero container" aria-labelledby="about-title">
+        <p class="eyebrow">ADA University · Computer Science</p>
+        <h1 class="page-title" id="about-title">Code with focus.<br><span>Train with purpose.</span></h1>
+        <div class="about-intro-grid">
+          <p class="about-bio">
+            I’m currently pursuing my degree in Computer Science at ADA University, where I focus on building a strong foundation in programming, algorithms, and information systems. Outside of lectures and labs, sports play a huge role in my daily routine — training keeps me disciplined, focused, and ready to tackle tough debugging problems with a clear head. Whether it’s learning a new tech stack, collaborating on team initiatives like Hour of Code, or working with robotics, I’m always looking for ways to grow both mentally and physically.
+          </p>
+          <aside class="study-card" aria-label="Current studies">
+            <span class="study-card-label">Current focus</span>
+            <strong>Computer Science</strong>
+            <span>ADA University · Baku</span>
+            <span class="study-card-rule" aria-hidden="true"></span>
+            <span class="study-card-note">Curiosity in class.<br>Consistency in training.</span>
+          </aside>
+        </div>
+      </section>
+
+      <section class="skills-section container" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <p class="eyebrow">What I bring to the arena</p>
+          <h2 id="skills-title">Skills in practice</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <span class="skill-index">01</span>
+            <h3>Programming Fundamentals</h3>
+            <p>Building a solid base in programming, algorithms, and how information systems fit together.</p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-index">02</span>
+            <h3>Web Development</h3>
+            <p>Turning ideas into clear, responsive pages with thoughtful HTML, CSS, and JavaScript.</p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-index">03</span>
+            <h3>Problem Solving</h3>
+            <p>Breaking a challenge into smaller steps, testing assumptions, and learning from each attempt.</p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-index">04</span>
+            <h3>Teamwork &amp; Discipline</h3>
+            <p>Showing up for teammates, sharing what I learn, and bringing training-day consistency to coursework.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="arena-section" id="quest-arena" aria-labelledby="arena-title">
+        <div class="container arena-container">
+          <div class="arena-heading">
+            <p class="eyebrow">Play · discover · level up</p>
+            <h2 id="arena-title">CS &amp; Athlete<br><span>Quest Arena</span></h2>
+            <p>Pick a skill node, test your milestone memory, and build your rank. Progress stays in this browser.</p>
+          </div>
+
+          <div class="arena-dashboard" aria-label="Quest progress">
+            <section class="arena-panel rank-panel" aria-labelledby="rank-title">
+              <div class="panel-topline">
+                <span class="panel-kicker">Your current standing</span>
+                <span class="arena-spark" aria-hidden="true">✦</span>
+              </div>
+              <h3 id="rank-title">Explorer Rank</h3>
+              <div class="rank-score">
+                <strong id="rank-name">First Lap</strong>
+                <span><b id="xp-count">0</b> XP</span>
+              </div>
+              <label class="progress-label" for="rank-progress">Progress to next rank</label>
+              <progress id="rank-progress" max="30" value="0">0 / 30 XP</progress>
+              <p class="rank-hint" id="rank-hint">30 XP to Pace Setter</p>
+              <p class="discovery-count">
+                <span><b id="page-count">0</b> pages found</span>
+                <span aria-hidden="true">·</span>
+                <span><b id="project-count">0</b> projects spotted</span>
+              </p>
+
+              <div class="badge-area">
+                <div class="badge-heading">
+                  <h4>Achievement badges</h4>
+                  <span><b id="badge-count">0</b> / 4</span>
+                </div>
+                <ul class="badge-grid">
+                  <li class="achievement is-locked" data-badge="code">
+                    <span class="badge-icon" aria-hidden="true">CS</span>
+                    <span class="badge-copy"><strong>Code Sprinter</strong><small data-badge-status>Locked</small></span>
+                  </li>
+                  <li class="achievement is-locked" data-badge="logic">
+                    <span class="badge-icon" aria-hidden="true">LG</span>
+                    <span class="badge-copy"><strong>Logic Lifter</strong><small data-badge-status>Locked</small></span>
+                  </li>
+                  <li class="achievement is-locked" data-badge="mentor">
+                    <span class="badge-icon" aria-hidden="true">CM</span>
+                    <span class="badge-copy"><strong>Community Mentor</strong><small data-badge-status>Locked</small></span>
+                  </li>
+                  <li class="achievement is-locked" data-badge="hardware">
+                    <span class="badge-icon" aria-hidden="true">HB</span>
+                    <span class="badge-copy"><strong>Hardware Builder</strong><small data-badge-status>Locked</small></span>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="arena-panel node-panel" aria-labelledby="nodes-title">
+              <div class="panel-topline">
+                <span class="panel-kicker">Choose a lane</span>
+                <span class="panel-xp">+20 XP / node</span>
+              </div>
+              <h3 id="nodes-title">Skill nodes</h3>
+              <div class="node-grid" role="group" aria-label="Choose a skill node">
+                <button class="skill-node" type="button" data-skill-node="code" aria-pressed="false">
+                  <span class="node-number">01 / BUILD</span>
+                  <strong>Code Sprinter</strong>
+                  <small data-node-status>Unlock · 20 XP</small>
+                </button>
+                <button class="skill-node" type="button" data-skill-node="logic" aria-pressed="false">
+                  <span class="node-number">02 / THINK</span>
+                  <strong>Logic Lifter</strong>
+                  <small data-node-status>Unlock · 20 XP</small>
+                </button>
+                <button class="skill-node" type="button" data-skill-node="mentor" aria-pressed="false">
+                  <span class="node-number">03 / SHARE</span>
+                  <strong>Community Mentor</strong>
+                  <small data-node-status>Unlock · 20 XP</small>
+                </button>
+                <button class="skill-node" type="button" data-skill-node="hardware" aria-pressed="false">
+                  <span class="node-number">04 / MOVE</span>
+                  <strong>Hardware Builder</strong>
+                  <small data-node-status>Unlock · 20 XP</small>
+                </button>
+              </div>
+              <div class="node-detail" id="node-detail" aria-live="polite" aria-atomic="true">
+                <span class="detail-label">Field note</span>
+                <p id="node-note">Choose a node to unlock its badge and reveal a note from my learning path.</p>
+              </div>
+            </section>
+          </div>
+
+          <section class="challenge-panel" aria-labelledby="challenge-title">
+            <div class="challenge-copy">
+              <p class="panel-kicker">Quick challenge · +30 XP</p>
+              <h3 id="challenge-title">Pick the right milestone</h3>
+              <p>Which experience best fits the Community Mentor badge?</p>
+            </div>
+            <form id="milestone-quiz">
+              <fieldset class="challenge-options">
+                <legend class="visually-hidden">Choose one milestone</legend>
+                <label class="challenge-option">
+                  <input type="radio" name="milestone" value="hour-of-code">
+                  <span>Teaching coding basics to school students</span>
+                </label>
+                <label class="challenge-option">
+                  <input type="radio" name="milestone" value="robotics">
+                  <span>Programming a robot to navigate an obstacle course</span>
+                </label>
+                <label class="challenge-option">
+                  <input type="radio" name="milestone" value="web">
+                  <span>Styling a responsive page with CSS</span>
+                </label>
+              </fieldset>
+              <button class="button challenge-submit" id="submit-answer" type="submit">Check my answer <span aria-hidden="true">↗</span></button>
+            </form>
+          </section>
+
+          <div class="arena-controls">
+            <p class="arena-feedback" id="quest-feedback" role="status" aria-live="polite" aria-atomic="true">Your arena is ready. Choose any skill node to start.</p>
+            <button class="reset-button" id="reset-quest" type="button">Reset &amp; replay</button>
+          </div>
+          <noscript>
+            <p class="noscript-note">The quest needs JavaScript to save progress and award XP. Your bio and skills above are still available.</p>
+          </noscript>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-wrap">
+        <p class="footer-note">Made for SITE 1101 · learning by making.</p>
+        <a class="github-link" href="https://github.com/makksnsnsa-hue/Project-4" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3 .12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.5.4.35.75 1.03.75 2.08v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+          </svg>
+          Project repository
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

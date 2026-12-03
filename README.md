@@ -26,7 +26,7 @@ The shared stylesheet and page layout keep navigation, typography, color, and sp
 ## Pages and features
 
 - **Home:** A short introduction and profile portrait.
-- **About:** Background, skills, activities, and a Developer Quest & Skill Arcade. Visitors can earn XP, advance their Explorer Rank, collect badges, and track discoveries in local storage.
+- **About:** Murad's Computer Science background, skills, and the CS & Athlete Quest Arena. Visitors earn XP by finding pages, unlocking skill nodes, and answering an Hour of Code milestone challenge; progress, Explorer Rank, and four achievement badges are saved in local storage.
 - **Projects:** Three project cards for the course project, Hour of Code, and robotics.
 - **Shared UI:** Responsive navigation, a high-contrast visual theme, and a GitHub link in the footer.
 
