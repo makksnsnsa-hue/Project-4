@@ -30,7 +30,7 @@ The shared stylesheet and page layout keep navigation, typography, color, and sp
 - **Projects:** Three project cards for Logic Gates & Hardware Foundations, Hour of Code, and robotics. Original local cover illustrations are used where project screenshots were not supplied; replace them with real screenshots if available.
 - **Shared UI:** Responsive navigation, a high-contrast visual theme, and a GitHub link in the footer.
 
-Add your portrait and any real project screenshots to `assets/images/` using the filenames above. The current profile artwork is a clearly marked initials avatar placeholder, not a photograph. No email address is displayed.
+The profile and project photos live in `assets/images/` using the filenames above. The project cards use `object-fit: cover` with image-specific focal positioning to keep their subjects in frame. No email address is displayed.
 
 ## GitHub Pages
 
