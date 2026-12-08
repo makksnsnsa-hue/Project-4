@@ -331,26 +331,6 @@
     });
   }
 
-  function preselectMilestoneFromQuery() {
-    if (!quiz || progress.challengeComplete) {
-      return;
-    }
-
-    const milestone = new URLSearchParams(window.location.search).get("milestone");
-    if (!milestone) {
-      return;
-    }
-
-    const matchingAnswer = [...quiz.querySelectorAll('input[name="milestone"]')]
-      .find((input) => input.value === milestone);
-    if (!matchingAnswer) {
-      return;
-    }
-
-    matchingAnswer.checked = true;
-    announce(`Milestone "${milestone}" selected from the link. Check your answer when ready.`);
-  }
-
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target.closest("[data-discovery-type='page']") : null;
     if (!target) {
@@ -424,7 +404,6 @@
   updateArena();
   observeProjects();
   discoverCurrentPage();
-  preselectMilestoneFromQuery();
   if (activeNode) {
     showNodeNote(activeNode);
   }

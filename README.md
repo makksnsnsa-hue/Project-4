@@ -26,7 +26,7 @@ The shared stylesheet and page layout keep navigation, typography, color, and sp
 ## Pages and features
 
 - **Home:** A short introduction and profile portrait.
-- **About:** Background, skills, activities, and the CS & Athlete Quest Arena. Visitors earn XP by unlocking skill nodes and completing the Hour of Code milestone challenge; rank, badges, and discoveries persist in local storage. A `?milestone=web` query preselects that quiz answer, and `#quest-arena` links directly to the challenge.
+- **About:** Background, skills, activities, and a Developer Quest & Skill Arcade. Visitors can earn XP, advance their Explorer Rank, collect badges, and track discoveries in local storage.
 - **Projects:** Three project cards for the course project, Hour of Code, and robotics.
 - **Shared UI:** Responsive navigation, a high-contrast visual theme, and a GitHub link in the footer.
 
