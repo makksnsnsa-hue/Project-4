@@ -5,38 +5,98 @@
   const XP_PER_PAGE = 10;
   const XP_PER_PROJECT = 10;
   const XP_PER_NODE = 20;
+  const XP_PER_QUESTION = 10;
   const XP_FOR_CHALLENGE = 30;
   const rankLevels = [
     { xp: 0, name: "First Lap" },
     { xp: 30, name: "Pace Setter" },
     { xp: 70, name: "Code Athlete" },
     { xp: 120, name: "Arena Champion" },
+    { xp: 180, name: "All-Rounder" },
   ];
-  const skillNodes = {
-    code: {
-      note: "I like starting with a practical need, then building the smallest useful version I can test and improve.",
+  const resumeBadgeIds = new Set(["code", "logic", "mentor", "hardware", "pace"]);
+  const resumeBadgeMap = {
+    coursework: ["logic"],
+    technical: ["code"],
+    sports: ["pace"],
+    community: ["mentor", "hardware"],
+  };
+  const resumeNodes = {
+    coursework: {
+      kicker: "A / FOUNDATIONS · ADA UNIVERSITY",
+      title: "Computer Science coursework",
+      paragraphs: [
+        "I am pursuing a degree in Computer Science at ADA University in Baku.",
+        "My studies are building a foundation in programming, algorithms, and information systems. I like connecting concepts from class to things I can test or build.",
+      ],
+      list: ["Programming fundamentals", "Algorithms and logical problem solving", "Information systems"],
     },
-    logic: {
-      note: "When a problem feels big, I work through its smaller parts and check each assumption before moving on.",
+    technical: {
+      kicker: "B / BUILD · HANDS-ON WORK",
+      title: "Technical skills in practice",
+      paragraphs: [
+        "For this SITE 1101 portfolio, I built a responsive multi-page site using HTML, CSS, and vanilla JavaScript. The quest uses localStorage to remember progress between visits.",
+        "My coursework also introduced me to logic gates and hardware foundations, while robotics gave me a way to think about software interacting with sensors and movement.",
+      ],
+      list: ["HTML, CSS, and JavaScript", "Responsive web layout", "Logic gates and hardware foundations", "Problem solving through testing"],
     },
-    mentor: {
-      note: "Hour of Code showed me how much confidence a clear explanation can give someone trying code for the first time.",
+    sports: {
+      kicker: "C / CONSISTENCY · OUTSIDE CLASS",
+      title: "Sports, focus, and discipline",
+      paragraphs: [
+        "Sports and regular training are part of my week, alongside classes and project work.",
+        "I value the habit more than a scoreboard: showing up consistently helps me stay patient with a difficult problem and keep working when the first approach does not work.",
+      ],
+      list: ["Regular sports and training", "Consistency across study and personal goals", "Learning through practice and repetition"],
     },
-    hardware: {
-      note: "Robotics makes software tangible: one sensor reading can change a robot's route and the next decision it makes.",
+    community: {
+      kicker: "D / TOGETHER · COMMUNITY & ROBOTICS",
+      title: "Teaching, building, testing",
+      paragraphs: [
+        "Through ADA University's Hour of Code outreach, I helped school students explore programming basics and computational thinking.",
+        "In robotics, I worked on designing, assembling, and programming an autonomous sensor-driven robot for movement and obstacle challenges. Both experiences made learning more hands-on and collaborative.",
+      ],
+      list: ["Hour of Code community outreach", "Explaining coding fundamentals to school students", "Sensor-driven robotics build and programming"],
     },
   };
-  const skillNodeNames = {
-    code: "Code Sprinter",
-    logic: "Logic Lifter",
-    mentor: "Community Mentor",
-    hardware: "Hardware Builder",
-  };
+  const recruiterQuestions = [
+    {
+      prompt: "Where is Murad studying Computer Science?",
+      options: [
+        { value: "ada", label: "ADA University in Baku" },
+        { value: "elsewhere", label: "A sports academy in Ganja" },
+        { value: "online", label: "An online-only coding bootcamp" },
+      ],
+      answer: "ada",
+      correctMessage: "Right — Murad studies Computer Science at ADA University.",
+    },
+    {
+      prompt: "What did Murad do through Hour of Code?",
+      options: [
+        { value: "teach", label: "Helped school students explore coding and computational thinking" },
+        { value: "race", label: "Built a website for a running competition" },
+        { value: "repair", label: "Repaired university lab computers" },
+      ],
+      answer: "teach",
+      correctMessage: "Correct — Hour of Code was a chance to help school students try programming.",
+    },
+    {
+      prompt: "A sensor-driven robot misses its route. What would Murad's problem-solving approach be?",
+      options: [
+        { value: "decompose", label: "Check the smaller steps, test an adjustment, and learn from the next run" },
+        { value: "rush", label: "Keep the same settings and hope the next run works" },
+        { value: "wait", label: "Remove the sensors and guess the route" },
+      ],
+      answer: "decompose",
+      correctMessage: "That’s it — test, observe, and learn from the next run.",
+    },
+  ];
   const pageNames = {
     home: "Home page",
     about: "About page",
     projects: "Projects page",
   };
+
   const pageCount = document.getElementById("page-count");
   const projectCount = document.getElementById("project-count");
   const xpCount = document.getElementById("xp-count");
@@ -46,16 +106,32 @@
   const projectProgress = document.getElementById("project-progress");
   const badgeCount = document.getElementById("badge-count");
   const feedback = document.getElementById("quest-feedback");
-  const nodeNote = document.getElementById("node-note");
-  const quiz = document.getElementById("milestone-quiz");
-  const submitAnswer = document.getElementById("submit-answer");
   const resetButton = document.getElementById("reset-quest");
+  const resumeProgress = document.getElementById("resume-progress");
+  const resumePercent = document.getElementById("resume-percent");
+  const resumeProgressLabel = document.getElementById("resume-progress-label");
+  const resumeDetailEmpty = document.getElementById("resume-detail-empty");
+  const resumeDetailContent = document.getElementById("resume-detail-content");
+  const resumeDetailKicker = document.getElementById("resume-detail-kicker");
+  const resumeDetailTitle = document.getElementById("resume-detail-title");
+  const resumeDetailBody = document.getElementById("resume-detail-body");
+  const quiz = document.getElementById("recruiter-quiz");
+  const quizPrompt = document.getElementById("question-prompt");
+  const quizOptions = document.getElementById("quiz-options");
+  const quizNumber = document.getElementById("question-number");
+  const quizScore = document.getElementById("quiz-score");
+  const quizProgress = document.getElementById("quiz-progress");
+  const quizMessage = document.getElementById("quiz-message");
+  const quizSubmit = document.getElementById("quiz-submit");
+  const verifiedBadge = document.getElementById("verified-badge");
+  const verifiedStatus = document.getElementById("verified-status");
+  const viewToggle = document.getElementById("resume-mode-toggle");
+  const recruiterResume = document.getElementById("recruiter-resume");
+  const printResume = document.getElementById("print-resume");
   let storageAvailable = true;
   let persistenceNotice = "";
   let progress = loadProgress();
-  let activeNode = progress.unlockedNodes.length
-    ? progress.unlockedNodes[progress.unlockedNodes.length - 1]
-    : null;
+  let activeResumeNode = null;
 
   function createProgress() {
     return {
@@ -63,6 +139,9 @@
       discoveredPages: [],
       discoveredProjects: [],
       unlockedNodes: [],
+      unlockedResumeNodes: [],
+      quizIndex: 0,
+      quizCorrect: 0,
       challengeComplete: false,
     };
   }
@@ -98,12 +177,27 @@
         throw new TypeError("Saved quest XP must be a non-negative number.");
       }
 
+      const hasUpdatedQuiz = parsed.quizVersion === 2;
+      const questionIndex = Number.isInteger(parsed.quizIndex) ? parsed.quizIndex : 0;
+      const correctAnswers = Number.isInteger(parsed.quizCorrect) ? parsed.quizCorrect : 0;
+      const validQuizState = hasUpdatedQuiz
+        && questionIndex >= 0
+        && questionIndex <= recruiterQuestions.length
+        && correctAnswers >= 0
+        && correctAnswers <= questionIndex;
+
       return {
         xp: Math.floor(xp),
         discoveredPages: cleanStringList(parsed.discoveredPages),
         discoveredProjects: cleanStringList(parsed.discoveredProjects),
-        unlockedNodes: cleanStringList(parsed.unlockedNodes).filter((node) => Object.hasOwn(skillNodes, node)),
-        challengeComplete: parsed.challengeComplete === true,
+        unlockedNodes: cleanStringList(parsed.unlockedNodes).filter((badge) => resumeBadgeIds.has(badge)),
+        unlockedResumeNodes: cleanStringList(parsed.unlockedResumeNodes).filter((node) => Object.hasOwn(resumeNodes, node)),
+        quizIndex: validQuizState ? questionIndex : 0,
+        quizCorrect: validQuizState ? correctAnswers : 0,
+        challengeComplete: validQuizState
+          && parsed.challengeComplete === true
+          && questionIndex === recruiterQuestions.length
+          && correctAnswers === recruiterQuestions.length,
       };
     } catch (error) {
       disablePersistence(error, "loading");
@@ -118,7 +212,10 @@
     }
 
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        ...progress,
+        quizVersion: 2,
+      }));
     } catch (error) {
       disablePersistence(error, "saving");
     }
@@ -150,9 +247,13 @@
 
   function updateRank() {
     const { current, next } = getCurrentRank();
-    if (rankName) {
-      rankName.textContent = current.name;
-    }
+    document.querySelectorAll("#rank-name").forEach((element) => {
+      element.textContent = current.name;
+    });
+
+    document.querySelectorAll("#xp-count").forEach((element) => {
+      element.textContent = String(progress.xp);
+    });
 
     if (!rankProgress || !rankHint) {
       return;
@@ -170,14 +271,12 @@
     rankProgress.max = 1;
     rankProgress.value = 1;
     rankProgress.textContent = "Top rank reached";
-    rankHint.textContent = "Top rank reached — arena champion.";
+    rankHint.textContent = "Top rank reached";
   }
 
   function updateBadges() {
-    const badges = document.querySelectorAll("[data-badge]");
     let unlockedCount = 0;
-
-    badges.forEach((badge) => {
+    document.querySelectorAll("[data-badge]").forEach((badge) => {
       const unlocked = progress.unlockedNodes.includes(badge.dataset.badge);
       badge.classList.toggle("is-unlocked", unlocked);
       badge.classList.toggle("is-locked", !unlocked);
@@ -190,34 +289,129 @@
       }
     });
 
+    if (verifiedBadge) {
+      verifiedBadge.dataset.verified = String(progress.challengeComplete);
+      if (progress.challengeComplete) {
+        unlockedCount += 1;
+      }
+    }
+    if (verifiedStatus) {
+      verifiedStatus.textContent = progress.challengeComplete
+        ? "Three answers correct · badge unlocked"
+        : "Complete the mini-quest to unlock";
+    }
+
     if (badgeCount) {
       badgeCount.textContent = String(unlockedCount);
     }
   }
 
-  function updateNodes() {
-    document.querySelectorAll("[data-skill-node]").forEach((button) => {
-      const nodeId = button.dataset.skillNode;
-      const unlocked = progress.unlockedNodes.includes(nodeId);
+  function updateResumeNodes() {
+    document.querySelectorAll("[data-resume-node]").forEach((button) => {
+      const nodeId = button.dataset.resumeNode;
+      const unlocked = progress.unlockedResumeNodes.includes(nodeId);
       button.classList.toggle("is-unlocked", unlocked);
-      button.setAttribute("aria-pressed", String(nodeId === activeNode));
-      const status = button.querySelector("[data-node-status]");
+      button.setAttribute("aria-pressed", String(nodeId === activeResumeNode));
+      const status = button.querySelector("[data-resume-node-status]");
       if (status) {
-        status.textContent = unlocked ? "Unlocked · select note" : `Unlock · ${XP_PER_NODE} XP`;
+        status.textContent = unlocked ? "Unlocked · revisit entry" : `Open branch · +${XP_PER_NODE} XP`;
       }
+    });
+
+    if (resumeProgress) {
+      resumeProgress.max = Object.keys(resumeNodes).length;
+      resumeProgress.value = progress.unlockedResumeNodes.length;
+      resumeProgress.textContent = `${progress.unlockedResumeNodes.length} / ${Object.keys(resumeNodes).length} resume branches`;
+    }
+    if (resumePercent) {
+      resumePercent.textContent = `${Math.round((progress.unlockedResumeNodes.length / Object.keys(resumeNodes).length) * 100)}%`;
+    }
+    if (resumeProgressLabel) {
+      resumeProgressLabel.textContent = `${progress.unlockedResumeNodes.length} of ${Object.keys(resumeNodes).length} branches discovered`;
+    }
+  }
+
+  function renderResumeNode(nodeId) {
+    const node = resumeNodes[nodeId];
+    if (!node || !resumeDetailEmpty || !resumeDetailContent || !resumeDetailKicker || !resumeDetailTitle || !resumeDetailBody) {
+      return;
+    }
+
+    resumeDetailEmpty.hidden = true;
+    resumeDetailContent.hidden = false;
+    resumeDetailKicker.textContent = node.kicker;
+    resumeDetailTitle.textContent = node.title;
+    resumeDetailBody.replaceChildren();
+
+    node.paragraphs.forEach((text) => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      resumeDetailBody.append(paragraph);
+    });
+
+    const list = document.createElement("ul");
+    node.list.forEach((text) => {
+      const item = document.createElement("li");
+      item.textContent = text;
+      list.append(item);
+    });
+    resumeDetailBody.append(list);
+  }
+
+  function renderQuiz() {
+    if (!quiz || !quizPrompt || !quizOptions || !quizNumber || !quizScore || !quizProgress || !quizMessage || !quizSubmit) {
+      return;
+    }
+
+    quizOptions.replaceChildren();
+    quizProgress.max = recruiterQuestions.length;
+    quizProgress.value = progress.quizIndex;
+    quizProgress.textContent = `${progress.quizIndex} / ${recruiterQuestions.length}`;
+    quizScore.textContent = `${progress.quizCorrect} correct`;
+
+    if (progress.challengeComplete) {
+      quizNumber.textContent = "03";
+      quizPrompt.textContent = "You know the story behind the profile.";
+      quizSubmit.disabled = true;
+      quizSubmit.textContent = "Mini-quest complete";
+      quizMessage.textContent = "All three answers checked. The Verified Explorer badge is yours.";
+      return;
+    }
+
+    const question = recruiterQuestions[progress.quizIndex];
+    if (!question) {
+      return;
+    }
+
+    quizNumber.textContent = String(progress.quizIndex + 1).padStart(2, "0");
+    quizPrompt.textContent = question.prompt;
+    quizSubmit.disabled = false;
+    quizSubmit.innerHTML = 'Lock answer <span aria-hidden="true">↗</span>';
+
+    question.options.forEach((option, index) => {
+      const label = document.createElement("label");
+      label.className = "quiz-option";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "recruiter-answer";
+      input.value = option.value;
+      input.id = `recruiter-answer-${progress.quizIndex}-${index}`;
+      const text = document.createElement("span");
+      text.textContent = option.label;
+      label.htmlFor = input.id;
+      label.append(input, text);
+      quizOptions.append(label);
     });
   }
 
   function updateArena() {
-    if (xpCount) {
-      xpCount.textContent = String(progress.xp);
-    }
-    if (pageCount) {
-      pageCount.textContent = String(progress.discoveredPages.length);
-    }
-    if (projectCount) {
-      projectCount.textContent = String(progress.discoveredProjects.length);
-    }
+    document.querySelectorAll("#page-count").forEach((element) => {
+      element.textContent = String(progress.discoveredPages.length);
+    });
+    document.querySelectorAll("#project-count").forEach((element) => {
+      element.textContent = String(progress.discoveredProjects.length);
+    });
+
     if (projectProgress) {
       projectProgress.max = 3;
       projectProgress.value = Math.min(progress.discoveredProjects.length, 3);
@@ -226,20 +420,8 @@
 
     updateRank();
     updateBadges();
-    updateNodes();
-
-    if (progress.challengeComplete && quiz) {
-      quiz.querySelectorAll('input[name="milestone"]').forEach((input) => {
-        input.disabled = true;
-        if (input.value === "hour-of-code") {
-          input.checked = true;
-        }
-      });
-      if (submitAnswer) {
-        submitAnswer.disabled = true;
-        submitAnswer.textContent = "Challenge complete";
-      }
-    }
+    updateResumeNodes();
+    renderQuiz();
   }
 
   function recordDiscovery(collectionName, id, label, xp) {
@@ -265,38 +447,33 @@
     const label = pageNames[pageId] || `${pageId} page`;
     const wasNew = recordDiscovery("discoveredPages", pageId, label, XP_PER_PAGE);
     if (!wasNew) {
-      announce(`Welcome back. Your saved quest progress is ready.`);
+      announce("Welcome back. Your saved quest progress is ready.");
     }
   }
 
-  function showNodeNote(nodeId) {
-    if (!nodeNote || !skillNodes[nodeId]) {
+  function selectResumeNode(nodeId) {
+    if (!Object.hasOwn(resumeNodes, nodeId)) {
       return;
     }
 
-    nodeNote.textContent = skillNodes[nodeId].note;
-  }
-
-  function selectNode(nodeId) {
-    if (!Object.hasOwn(skillNodes, nodeId)) {
-      return;
-    }
-
-    activeNode = nodeId;
-    const alreadyUnlocked = progress.unlockedNodes.includes(nodeId);
+    activeResumeNode = nodeId;
+    const alreadyUnlocked = progress.unlockedResumeNodes.includes(nodeId);
     if (!alreadyUnlocked) {
-      progress.unlockedNodes.push(nodeId);
+      progress.unlockedResumeNodes.push(nodeId);
+      resumeBadgeMap[nodeId].forEach((badge) => {
+        if (!progress.unlockedNodes.includes(badge)) {
+          progress.unlockedNodes.push(badge);
+        }
+      });
       progress.xp += XP_PER_NODE;
       saveProgress();
     }
 
-    showNodeNote(nodeId);
+    renderResumeNode(nodeId);
     updateArena();
-    announce(
-      alreadyUnlocked
-        ? `${skillNodeNames[nodeId]} note selected.`
-        : `Skill node unlocked · +${XP_PER_NODE} XP and a new badge.`,
-    );
+    announce(alreadyUnlocked
+      ? `${resumeNodes[nodeId].title} entry reopened.`
+      : `${resumeNodes[nodeId].title} unlocked · +${XP_PER_NODE} XP.`);
   }
 
   function observeProjects() {
@@ -331,8 +508,68 @@
     });
   }
 
+  function submitRecruiterAnswer(event) {
+    event.preventDefault();
+    if (progress.challengeComplete) {
+      announce("You already cleared the mini-quest. Reset progress to replay it.");
+      return;
+    }
+
+    const question = recruiterQuestions[progress.quizIndex];
+    const selected = quiz.querySelector('input[name="recruiter-answer"]:checked');
+    if (!selected) {
+      quizMessage.textContent = "Choose one answer before locking it in.";
+      return;
+    }
+
+    if (selected.value !== question.answer) {
+      quizMessage.textContent = "Not quite. Give it another try — the question stays open.";
+      return;
+    }
+
+    progress.quizCorrect += 1;
+    progress.quizIndex += 1;
+    progress.xp += XP_PER_QUESTION;
+    const finished = progress.quizIndex === recruiterQuestions.length;
+    if (finished) {
+      progress.challengeComplete = true;
+      progress.xp += XP_FOR_CHALLENGE;
+    }
+
+    saveProgress();
+    updateArena();
+    if (finished) {
+      quizMessage.textContent = `Three for three. ${question.correctMessage} +${XP_FOR_CHALLENGE} completion XP.`;
+      announce(`Mini-quest complete · Verified Explorer badge unlocked. +${XP_PER_QUESTION + XP_FOR_CHALLENGE} XP.`);
+      return;
+    }
+
+    quizMessage.textContent = `${question.correctMessage} +${XP_PER_QUESTION} XP.`;
+    announce(`${question.correctMessage} +${XP_PER_QUESTION} XP.`);
+  }
+
+  function setResumeMode(cleanMode) {
+    if (!viewToggle || !recruiterResume) {
+      return;
+    }
+
+    document.body.classList.toggle("clean-resume-mode", cleanMode);
+    recruiterResume.hidden = !cleanMode;
+    viewToggle.setAttribute("aria-pressed", String(cleanMode));
+    const label = viewToggle.querySelector("[data-toggle-label]");
+    if (label) {
+      label.textContent = cleanMode ? "Return to gamified mode" : "Switch to clean resume";
+    }
+    if (cleanMode) {
+      recruiterResume.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
   document.addEventListener("click", (event) => {
-    const target = event.target instanceof Element ? event.target.closest("[data-discovery-type='page']") : null;
+    const target = event.target instanceof Element
+      ? event.target.closest("[data-discovery-type='page']")
+      : null;
     if (!target) {
       return;
     }
@@ -342,69 +579,78 @@
     recordDiscovery("discoveredPages", id, label, XP_PER_PAGE);
   });
 
-  document.querySelectorAll("[data-skill-node]").forEach((button) => {
-    button.addEventListener("click", () => selectNode(button.dataset.skillNode));
+  document.querySelectorAll("[data-resume-node]").forEach((button) => {
+    button.addEventListener("click", () => selectResumeNode(button.dataset.resumeNode));
+  });
+
+  document.querySelectorAll("[data-stat]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const story = document.getElementById(button.getAttribute("aria-controls"));
+      if (!story) {
+        return;
+      }
+      const expanded = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!expanded));
+      story.hidden = expanded;
+      button.classList.toggle("is-open", !expanded);
+    });
   });
 
   if (quiz) {
-    quiz.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (progress.challengeComplete) {
-        announce("You already cleared this challenge. Reset the quest to replay it.");
-        return;
-      }
+    quiz.addEventListener("submit", submitRecruiterAnswer);
+  }
 
-      const selected = quiz.querySelector('input[name="milestone"]:checked');
-      if (!selected) {
-        announce("Choose a milestone before checking your answer.");
-        return;
-      }
-
-      if (selected.value !== "hour-of-code") {
-        announce("Not that one. Think about the school outreach initiative.");
-        return;
-      }
-
-      progress.challengeComplete = true;
-      progress.xp += XP_FOR_CHALLENGE;
-      saveProgress();
-      updateArena();
-      announce(`Correct — Hour of Code connects to mentoring school students. +${XP_FOR_CHALLENGE} XP.`);
+  if (viewToggle) {
+    viewToggle.addEventListener("click", () => {
+      setResumeMode(viewToggle.getAttribute("aria-pressed") !== "true");
     });
+  }
+
+  if (printResume) {
+    printResume.addEventListener("click", () => window.print());
   }
 
   if (resetButton) {
     resetButton.addEventListener("click", () => {
       progress = createProgress();
-      activeNode = null;
+      activeResumeNode = null;
       saveProgress();
 
-      if (quiz) {
-        quiz.reset();
-        quiz.querySelectorAll("input").forEach((input) => {
-          input.disabled = false;
-        });
-      }
-      if (submitAnswer) {
-        submitAnswer.disabled = false;
-        submitAnswer.textContent = "Check my answer";
-      }
-      if (nodeNote) {
-        nodeNote.textContent = "Choose a node to unlock its badge and reveal a note from my learning path.";
+      document.querySelectorAll("[data-stat]").forEach((button) => {
+        button.setAttribute("aria-expanded", "false");
+        button.classList.remove("is-open");
+        const story = document.getElementById(button.getAttribute("aria-controls"));
+        if (story) {
+          story.hidden = true;
+        }
+      });
+
+      if (resumeDetailEmpty && resumeDetailContent) {
+        resumeDetailEmpty.hidden = false;
+        resumeDetailContent.hidden = true;
       }
 
       updateArena();
       const pageId = document.body.dataset.page;
       const pageLabel = pageNames[pageId] || `${pageId || "Current"} page`;
       recordDiscovery("discoveredPages", pageId, pageLabel, XP_PER_PAGE);
-      announce(`Quest reset. Your current About visit is the first discovery (+${XP_PER_PAGE} XP).`);
+      announce("Progress reset. Your About visit is the first discovery (+10 XP).");
     });
   }
 
   updateArena();
   observeProjects();
   discoverCurrentPage();
-  if (activeNode) {
-    showNodeNote(activeNode);
+
+  if (document.querySelector("[data-stat-fill]")) {
+    window.requestAnimationFrame(() => {
+      document.querySelectorAll("[data-stat]").forEach((button) => button.classList.add("is-animated"));
+    });
+  }
+
+  if (progress.unlockedResumeNodes.length) {
+    activeResumeNode = progress.unlockedResumeNodes[progress.unlockedResumeNodes.length - 1];
+    renderResumeNode(activeResumeNode);
+    updateResumeNodes();
   }
 })();
