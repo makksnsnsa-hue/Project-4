@@ -26,11 +26,11 @@ The shared stylesheet and page layout keep navigation, typography, color, and sp
 ## Pages and features
 
 - **Home:** A short introduction and profile portrait.
-- **About:** An interactive Player & Developer field dossier for Murad's Computer Science studies, practical projects, community work, and training routine. Clickable stat stories and four resume branches reveal real milestones; unlocking branches earns XP and milestone patches. A three-question recruiter mini-quest awards the Verified Explorer badge, while a clean resume view can be printed or saved as a PDF. Explorer progress and unlocks persist in local storage and can be reset.
-- **Projects:** Three project cards for Logic Gates & Hardware Foundations, Hour of Code, and robotics. Original local cover illustrations are used where project screenshots were not supplied; replace them with real screenshots if available.
+- **About:** Background, skills, activities, and a Developer Quest & Skill Arcade. Visitors can earn XP, advance their Explorer Rank, collect badges, and track discoveries in local storage.
+- **Projects:** Three project cards for the course project, Hour of Code, and robotics.
 - **Shared UI:** Responsive navigation, a high-contrast visual theme, and a GitHub link in the footer.
 
-The profile and project photos live in `assets/images/` using the filenames above. The project cards use `object-fit: cover` with image-specific focal positioning to keep their subjects in frame. No email address is displayed.
+Replace the bracketed personal and project prompts with your own accurate information. Add your own portrait and project screenshots to `assets/images/` using the filenames above. No email address is displayed.
 
 ## GitHub Pages
 
